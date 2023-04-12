@@ -157,3 +157,34 @@ const schema = Yup.object({
 });
 
 ```
+
+#### Ideas
+```js
+ // A preset field
+ export const partyNames = FieldBuilder.makeField({
+    type: "select",
+    name: "partyName",
+    placeholder: "form.placeholder.select",
+    label: "form.label.party.names",
+    dataSource: {
+      key: "partyNames",
+      type: "options",
+    },
+    yupSchema: string(),
+  });
+
+
+ // Preset extend for customization
+ partyNames.extend({
+  name: "partyId",
+  disabled: true,
+  yupSchema: string().required("at least one"), // overwrites the validation schema
+}),
+```
+
+### Features
+- [ ] Internationalization
+- [ ] Component Lazy-loading/evalution 
+- [ ] Extending Interface
+- [ ] Schema generation
+- [ ] Unit testing tools
